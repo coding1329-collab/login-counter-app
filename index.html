@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full">
+
+<head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login & Counter</title>
+    <script type="module" src="/src/main.ts" defer></script>
+</head>
+
+<body class="h-full font-sans">
+
+    <!-- Main App Container -->
+    <div id="app" class="h-full bg-white dark:bg-gray-900 transition-colors duration-300">
+
+        <!-- Login Page View -->
+        <div id="login-page" class="h-full flex items-center justify-center p-4">
+            <div class="w-full max-w-md">
+                <form id="login-form" class="bg-white shadow-lg rounded-lg px-8 pt-6 pb-8">
+                    <h1 class="text-3xl font-bold text-gray-900 mb-8 text-center">Login</h1>
+                    <div class="mb-4">
+                        <label for="email" class="block text-gray-800 text-sm font-bold mb-2">Email*</label>
+                        <input type="email" id="email" class="block w-full px-4 py-3 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-lime-500 focus:border-lime-500 bg-gray-50" required>
+                        <p id="email-error" class="text-red-500 text-xs italic mt-1"></p>
+                    </div>
+                    <div class="mb-6">
+                        <label for="password" class="block text-gray-800 text-sm font-bold mb-2">Password*</label>
+                        <input type="password" id="password" class="block w-full px-4 py-3 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-lime-500 focus:border-lime-500 bg-gray-50" required>
+                        <p id="password-error" class="text-red-500 text-xs italic mt-1"></p>
+                    </div>
+                    <div class="mb-6 flex items-center">
+                        <input id="terms-policy" name="terms-policy" type="checkbox" class="h-4 w-4 text-lime-600 border-gray-300 rounded focus:ring-lime-500">
+                        <label for="terms-policy" class="ml-2 block text-sm text-gray-900">I agree to the Terms and Policy</label>
+                    </div>
+                    <div>
+                        <button type="submit" class="w-full flex justify-center py-3 px-4 border border-transparent rounded-md shadow-sm text-sm font-bold text-black bg-lime-400 hover:bg-lime-500 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-lime-500 disabled:bg-gray-300 disabled:cursor-not-allowed">
+              Login
+            </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Main Content (Counter and Theme page) - Initially Hidden -->
+        <div id="main-content" class="hidden h-full flex flex-col items-center justify-center p-4">
+            <!-- Theme Toggle Switch with Animation -->
+            <label class="absolute top-6 right-6 flex items-center cursor-pointer">
+        <input type="checkbox" id="theme-toggle" class="sr-only peer">
+        <div class="w-14 h-8 bg-gray-600 rounded-full peer peer-checked:bg-blue-500"></div>
+        <div class="absolute top-1 left-1 bg-white w-6 h-6 rounded-full transition-transform duration-300 ease-in-out peer-checked:translate-x-6"></div>
+      </label>
+
+            <!-- Counter Container -->
+            <div class="bg-gray-100 w-full h-full dark:bg-gray-800 p-8 flex flex-col items-center  justify-center rounded-lg shadow-lg text-center">
+                <h2 class="text-2xl font-bold mb-4 text-gray-800 dark:text-white">Counter</h2>
+                <p id="counter-display" class="text-6xl font-bold mb-6 text-gray-900 dark:text-gray-100">0</p>
+                <div class="flex justify-center gap-4">
+                    <button id="decrement-btn" class="px-6 py-2 bg-red-500 text-white font-semibold rounded-lg shadow-md hover:bg-red-700 disabled:bg-red-300 dark:disabled:bg-red-800 disabled:cursor-not-allowed">
+            Decrement
+          </button>
+                    <button id="increment-btn" class="px-6 py-2 bg-green-500 text-white font-semibold rounded-lg shadow-md hover:bg-green-700 disabled:bg-green-300 dark:disabled:bg-green-800 disabled:cursor-not-allowed">
+            Increment
+          </button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</body>
+
+</html>
